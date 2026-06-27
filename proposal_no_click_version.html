@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special Question ❤️</title>
+
+<style>
+body{font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;background:#ffb6c1;margin:0}
+.card{background:white;padding:30px;border-radius:20px;text-align:center;max-width:400px}
+button{padding:12px 25px;font-size:18px;border:none;border-radius:25px;cursor:pointer}
+
+#yes{
+    background:#ff4081;
+    color:white;
+}
+
+#no{
+    background:#ff4081;
+    color:white;
+    position:fixed;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h2 id="name">VINNE ❤️</h2>
+<h3 id="question">Will you be mine?</h3>
+<button id="yes">Yes 💖</button>
+<button id="no">No 🙈</button>
+<p id="msg" style="display:none;font-size:22px;">😍 Thank You!</p>
+</div>
+
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('name').innerText=(p.get('name')||'Someone')+' ❤️';
+document.getElementById('question').innerText=p.get('q')||'Will you be mine?';
+
+const no=document.getElementById('no');
+
+function runAway(){
+ no.style.left=Math.random()*(window.innerWidth-100)+'px';
+ no.style.top=Math.random()*(window.innerHeight-50)+'px';
+}
+runAway();
+
+['mouseover','mousedown','touchstart','click'].forEach(e=>{
+ no.addEventListener(e,function(ev){
+   ev.preventDefault();
+   ev.stopPropagation();
+   runAway();
+ });
+});
+
+document.getElementById('yes').onclick=()=>{
+ document.getElementById('msg').style.display='block';
+ document.getElementById('yes').style.display='none';
+ no.style.display='none';
+};
+</script>
+</body>
+</html>
